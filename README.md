@@ -10,6 +10,25 @@
   <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 </p>
 
+- [What is web scraping with Java?](#what-is-web-scraping-with-java)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is web scraping with Java?
+
+Web scraping with Java means doing in Java what is more often done in Python: requesting public
+web pages and turning their HTML into objects your program can work with. It is a natural choice
+when the surrounding system is already JVM-based — the scraper then lives in the same build, the
+same deployment and the same monitoring as everything else.
+
+Two libraries cover almost all of it. JSoup fetches and parses in a single call and offers both
+CSS selectors and XPath, which makes it the right default for pages the server renders complete.
+HtmlUnit goes further: it is a headless browser in pure Java, so it executes JavaScript and gives
+you the page as it ends up rather than as it arrives. This guide uses each in turn.
+
 ## Getting JSoup
 
 The first step of  web scraping with Java is to get the Java libraries. Maven can help here. Use any Java IDE, and create a Maven project. If you do not want to use Maven, head over to this page to find alternate downloads.
@@ -105,7 +124,7 @@ Element firstHeading= document.selectFirst(".firstHeading");
 
 In this example, `selectFirst()` method was used. If multiple elements need to be selected, you can use the `select()` method. This will take the CSS selector as a parameter and return an instance of Elements, which is an extension of the type `ArrayList<Element>`.
 
-## Getting and parsing the HTML
+## Getting HtmlUnit
 
 The first step of web scraping with Java is to get the Java libraries. Maven can help here. Create a new maven project or use the one created in the previous section. If you do not want to use Maven, head over to this page to find alternate downloads.
 
@@ -164,7 +183,7 @@ public static HtmlPage getDocument(String url) {
 
 Now we can proceed with the next step.
 
-## Querying HTML
+## Querying HTML with HtmlUnit
 
 There are three categories of methods that can be used with `HTMLPage`. The first is DOM methods such as `getElementById()`, `getElementByName()`, etc. that return one element. These also have their counterparts like `getElementsById()` that return all the matches. These methods return a `DomElement` object or a List of `DomElement` objects.
 
@@ -201,3 +220,59 @@ for (DomNode row : rows) {
     System.out.println(chapter + "\t " + reader + "\t " + duration);
 }
 ```
+
+## Practical use cases
+
+| Use case | What it covers |
+| --- | --- |
+| Project setup | A Maven project with the scraping dependency declared in `pom.xml` |
+| Fetching with JSoup | A page requested and parsed into a `Document` in one call |
+| Querying | Elements selected by CSS selector, by class and by XPath |
+| Reading values | Text and attributes extracted from the selected elements |
+| Dynamic pages | HtmlUnit used where the content depends on JavaScript |
+| Headless browsing | A simulated browser driven from Java, without a visible window |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-java&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### JSoup or HtmlUnit?
+
+JSoup for pages whose content is already in the HTML response — it is far faster and simpler. HtmlUnit when the values appear only after scripts run. Fetch the page once with JSoup and look at what comes back; that answers the question in a minute.
+
+### Can I use Selenium from Java instead?
+
+Yes, and it is the better choice when you need a real browser engine rather than HtmlUnit's simulation. See [selenium-proxy-integration-java](https://github.com/oxylabs/selenium-proxy-integration-java) for driving it, proxies included.
+
+### How do I send Java requests through a proxy?
+
+JSoup takes a `Proxy` object on the connection, and HtmlUnit takes the host and port in its `WebClient` constructor, with credentials set on its credentials provider. [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-java&groupid=877) and [Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-java&groupid=877) both authenticate with a username and password.
+
+### Does JSoup support XPath?
+
+Yes, alongside CSS selectors — both are shown above. CSS selectors are usually shorter; XPath is more expressive when you need to select on position or on an element's text.
+
+### How do I keep a Java scraper working as the site changes?
+
+Select on stable attributes rather than on generated class names, and fail loudly when a selector returns nothing instead of writing an empty row. Where a target is supported, [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-java&groupid=877) returns structured fields, which moves that maintenance off your side entirely.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-java&groupid=877) — managed fetching, rendering and parsing, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-java&groupid=877)
+- [Web scraping with Java](https://oxylabs.io/blog/web-scraping-with-java?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-java&groupid=877) — the full write-up
+- [Selenium proxy integration for Java](https://github.com/oxylabs/selenium-proxy-integration-java)
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-java&groupid=877) and [Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-java&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-java&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials) — the full index of Oxylabs tutorial repositories
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-java&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
